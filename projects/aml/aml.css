@@ -1,0 +1,52 @@
+/* 本文件只作用于 AML 项目页；配色和基础字体沿用首页 style.css。 */
+.aml-page .project-wrap { width: min(960px, calc(100% - 48px)); margin-inline: auto; }
+.aml-page .prose { max-width: 780px; margin-inline: auto; }
+.aml-page .project-nav { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 22px; padding-block: 17px; }
+.aml-page .project-nav .home-link { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.aml-page .project-nav .nav-sections a { color: var(--ink); }
+.aml-page .project-intro { padding-block: 46px 35px; }
+.aml-page .eyebrow { margin-bottom: 14px; }
+.aml-page h1 { max-width: 750px; font-size: 32px; margin-bottom: 14px; }
+.aml-page h2 { font-size: 23px; margin-bottom: 15px; }
+.aml-page h3 { font-size: 18px; margin: 22px 0 10px; }
+.aml-page .subtitle { margin-bottom: 21px; }
+.aml-page .lead { font-weight: 600; }
+.aml-page .project-section { border-top: 1px solid var(--line); padding-block: 33px 40px; }
+.aml-page .project-section > .prose > h2:not(:first-child) { margin-top: 34px; }
+.aml-page .interactive { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 24px 0; padding: 21px 0; }
+.aml-page .metric-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.aml-page .metric-controls button { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 6px 11px; cursor: pointer; }
+.aml-page .metric-controls button:hover { border-color: var(--link); }
+.aml-page .metric-controls button[aria-pressed="true"] { border-color: var(--link); color: var(--link); font-weight: 700; }
+.aml-page .metric-chart svg { display: block; width: 100%; height: auto; }
+.aml-page .chart-grid { stroke: #e0e2e4; stroke-width: 1; }
+.aml-page .chart-axis { stroke: var(--ink); stroke-width: 1; }
+.aml-page .chart-tick, .aml-page .chart-label, .aml-page .chart-value { fill: var(--ink); font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+.aml-page .metric-note { margin: 2px 0 16px; }
+.aml-page .table-scroll { overflow-x: auto; max-width: 100%; }
+.aml-page .comparison-table { border-collapse: collapse; width: 100%; min-width: 540px; text-align: left; }
+.aml-page .comparison-table th, .aml-page .comparison-table td { border-bottom: 1px solid var(--line); padding: 7px 10px 7px 0; font-weight: 400; white-space: nowrap; }
+.aml-page .comparison-table thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; }
+.aml-page .comparison-table tbody th { font-weight: 600; }
+.aml-page .table-note { margin: 10px 0 0; }
+.aml-page details { margin: 18px 0; }
+.aml-page summary { color: var(--link); cursor: pointer; width: fit-content; }
+.aml-page details[open] summary { margin-bottom: 14px; }
+.aml-page .method-detail { border-top: 1px solid var(--line); padding-top: 13px; }
+.aml-page .source-figure, .aml-page .wide-figure { margin: 22px auto 34px; }
+.aml-page .source-figure img, .aml-page .wide-figure img { display: block; width: 100%; height: auto; }
+.aml-page .wide-figure { max-width: 960px; }
+.aml-page .tall-figure { max-width: 780px; }
+.aml-page figcaption { max-width: 780px; margin: 10px auto 0; line-height: 1.64; }
+.aml-page figcaption a { margin-left: 8px; white-space: nowrap; }
+.aml-page .references { margin: 8px 0 0; padding-left: 22px; }
+.aml-page .references li { margin-bottom: 8px; }
+.aml-page footer { border-top: 1px solid var(--line); }
+@media (max-width: 620px) {
+  .aml-page .project-wrap { width: min(100% - 36px, 960px); }
+  .aml-page .project-nav { flex-wrap: wrap; }
+  .aml-page .project-intro { padding-block: 34px 28px; }
+  .aml-page h1 { font-size: 29px; }
+  .aml-page .project-section { padding-block: 28px 34px; }
+  .aml-page .metric-controls button { padding: 6px 9px; }
+}

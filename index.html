@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jianing Tang's academic homepage: hematology, transplant immunology and biomedical data analysis.">
+  <title>Jianing Tang</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="profile.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <div class="nav-sections">
+        <a href="#home">About</a>
+        <a href="#publications" data-nav="publications">Publications</a>
+        <a href="#research">Research</a>
+        <a href="#education" data-nav="education">Education</a>
+      </div>
+      <a class="nav-project" href="projects/aml/index.html">AML project ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <!-- 脚本未加载时仍保留姓名；个人资料的日常修改统一在 profile.js。 -->
+        <h1 id="intro-title" data-field="english">Jianing Tang</h1>
+        <p class="affiliation" id="role"></p>
+        <p class="bio" data-field="bio"></p>
+        <div class="inline-links" aria-label="Profile links">
+          <a data-link="email" hidden>Email</a>
+          <a data-link="scholar" hidden>Google Scholar</a>
+          <a data-link="github" hidden>GitHub</a>
+          <a data-link="cv" hidden>CV</a>
+        </div>
+      </div>
+      <img id="portrait" class="portrait" src="images/一寸照.jpg" alt="Portrait of Jianing Tang" width="180" height="252">
+    </section>
+
+    <section id="publications" class="section" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <p id="equal-note" class="section-note" hidden>* Equal contribution.</p>
+      <div id="first-author-publications" class="publication-group">
+        <h3>First- and co-first-author publications</h3>
+      </div>
+      <div id="other-publications" class="publication-group">
+        <h3>Other publications</h3>
+      </div>
+    </section>
+
+    <section id="research" class="section" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="research-list">
+        <article class="research-item">
+          <h3>Immune reconstitution after transplantation</h3>
+          <p>I ask how T-cell states and receptor repertoires change after transplantation, and which changes relate to clinical outcomes.</p>
+        </article>
+        <article class="research-item">
+          <h3>ZNF683 in CD8⁺ T cells</h3>
+          <p>I am investigating how ZNF683 relates to the persistence, phenotype and antileukemic activity of primary human CD8⁺ T cells.</p>
+        </article>
+        <article class="research-item">
+          <h3><a href="projects/aml/index.html">Survival prediction in acute myeloid leukemia ↗</a></h3>
+          <p>In this course project, I compared two gene expression models with an age-only model. Both had higher time-dependent AUCs at one, two and three years; the overall C-index differences were not statistically significant.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div id="education-list"></div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© <span id="year"></span> <span data-field="english">Jianing Tang</span></span><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>

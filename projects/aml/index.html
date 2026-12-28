@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于多队列转录组数据与机器学习的急性髓系白血病生存预测课程项目。">
+  <title>AML 总生存期预测研究 | Jianing Tang</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="aml.css">
+  <script defer src="../../profile.js"></script>
+  <script defer src="results.js"></script>
+</head>
+<body class="aml-page">
+  <header class="site-header">
+    <nav class="project-wrap project-nav" aria-label="项目页导航">
+      <a class="home-link" href="../../index.html">← <span id="author">Jianing Tang</span></a>
+      <div class="nav-sections">
+        <a href="#comparison">模型比较</a>
+        <a href="#data">数据与筛选</a>
+        <a href="#performance">预测表现</a>
+        <a href="#limitations">局限</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="project-wrap">
+    <div class="prose project-intro">
+      <p class="eyebrow">课程项目 健康数据科学的 Python 语言编程基础</p>
+      <h1>基因表达谱能否更好地区分 AML 患者的生存风险？</h1>
+      <p class="subtitle">基于多队列转录组数据与机器学习的急性髓系白血病生存预测研究</p>
+      <p>在年龄信息完整的 246 条内部测试记录中，基于 138 个基因的两种模型在 1、2、3 年的时间依赖 AUC 均高于仅使用年龄的模型。两种模型的整体 C-index 也较高，但差异未达到统计学显著性。</p>
+      <p>研究终点为总生存期（OS）。下方比较的是相同 246 条测试记录上的三个模型：年龄单变量 Cox 模型、随机生存森林（RSF）和梯度提升生存模型（GB）。</p>
+    </div>
+
+    <section id="comparison" class="project-section" aria-labelledby="comparison-title">
+      <div class="prose">
+        <h2 id="comparison-title">整体排序与分时点区分能力</h2>
+        <p>这两类指标回答不同的问题：
+          <p>C-index 评价整个随访期间的风险排序；
+          </p>时间依赖 AUC 评价某一时点之前死亡者与之后仍存活者的区分。</p>
+        <div id="interactive" class="interactive" hidden>
+          <div id="metric-controls" class="metric-controls" role="group" aria-label="选择评价指标"></div>
+          <div id="metric-chart" class="metric-chart" role="img" aria-label="三个模型的指标比较"></div>
+          <p id="metric-note" class="metric-note" aria-live="polite"></p>
+          <h3>配对 Bootstrap：基因模型减年龄模型</h3>
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <thead><tr><th scope="col">模型</th><th scope="col">平均差值</th><th scope="col">95% CI</th><th scope="col">名义 P 值</th></tr></thead>
+              <tbody id="difference-rows"></tbody>
+            </table>
+          </div>
+          <p class="table-note">平均差值来自固定模型后的配对重抽样，不是上方点估计的直接相减。C-index 重抽样 2,000 次；各时点 AUC 重抽样 500 次。</p>
+        </div>
+        <details id="forest-details" open>
+          <summary>查看报告图 6：原始配对比较森林图</summary>
+          <figure class="source-figure">
+            <a href="../../images/AML_age_comparison.png" target="_blank" rel="noopener"><img src="../../images/AML_age_comparison.png" alt="图 6：RSF 和 GB 相对年龄模型的 C-index 与 1、2、3 年 AUC 平均差值及 95% 置信区间" width="2000" height="815"></a>
+            <figcaption>图 6 · 246 条年龄信息完整的内部测试记录，159 例死亡。横线为 95% CI；C-index 的两项区间跨越零，六项时点 AUC 区间均位于零以上。<a href="../../images/AML_age_comparison.png" target="_blank" rel="noopener">放大原图 ↗</a></figcaption>
+          </figure>
+        </details>
+        <p>例如，两名患者分别在第 6 个月和第 18 个月死亡，两人的风险排序会影响整体 C-index。计算 1 年 AUC 时，前者是病例、后者是对照；计算 2 年 AUC 时，两人都属于病例，彼此排序不再影响该时点的 AUC。因此，分时点区分能力提高，并不必然带来同等幅度的整体排序改善。</p>
+        <p>六项 AUC 比较没有进行多重校正，应作为探索性结果解读。</p>
+        <details id="table-details" class="method-detail" hidden>
+          <summary>查看表 5：三个模型的完整点估计</summary>
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <thead><tr><th scope="col">指标</th><th scope="col">年龄模型</th><th scope="col">RSF</th><th scope="col">GB</th></tr></thead>
+              <tbody id="all-metric-rows"></tbody>
+            </table>
+          </div>
+          <p class="table-note">表 5 使用同一组 246 条年龄信息完整的内部测试记录。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="data" class="project-section" aria-labelledby="data-title">
+      <div class="prose">
+        <h2 id="data-title">数据整合</h2>
+        <p>Beat AML 贡献 440 条记录，GSE12417 为 240 条，GSE37642 为 553 条；合计 1,233 条，其中 799 条记录为死亡结局。按数据来源和死亡状态分层，986 条进入训练集，247 条进入测试集。</p>
+      </div>
+      <figure class="wide-figure">
+        <a href="../../images/AML_PCA.png" target="_blank" rel="noopener"><img src="../../images/AML_PCA.png" alt="图 1：三个 AML 数据集在分块标准化前后的主成分分布，两侧分别展示 PC1 和 PC2" loading="lazy" width="2000" height="880"></a>
+        <figcaption>图 1 · 1,233 条记录的主成分分析。分块标准化前后，PC1 解释方差比例由 88.8% 降至 11.4%；数据集分布更重叠，但不能据此认定批次效应已完全消除。<a href="../../images/AML_PCA.png" target="_blank" rel="noopener">放大原图 ↗</a></figcaption>
+      </figure>
+      <div class="prose">
+        <h2>综合筛选得到138个预后关键基因</h2>
+        <p>四个数据块共有 13,914 个符合条件的基因。在训练集的 986 条记录中，单因素 Cox 得分检验经 Benjamini–Hochberg 校正后留下 1,594 个 FDR &lt; 0.05 的候选基因。LASSO-Cox 的五折平均 C-index 最优规则选入 241 个基因；1-SE 规则选入 138 个，供后续两种模型使用。</p>
+      </div>
+      <figure class="wide-figure">
+        <a href="../../images/AML_LASSO.png" target="_blank" rel="noopener"><img src="../../images/AML_LASSO.png" alt="图 2：LASSO-Cox 惩罚参数的五折交叉验证曲线，以及 241 与 138 个非零系数基因的选择" loading="lazy" width="2000" height="904"></a>
+        <figcaption>图 2 · 基因筛选只在训练集内进行。1-SE 规则使五折平均 C-index 从 0.7079 降至 0.7014，同时将非零系数基因数从 241 降至 138。<a href="../../images/AML_LASSO.png" target="_blank" rel="noopener">放大原图 ↗</a></figcaption>
+      </figure>
+      <div class="prose">
+        <details class="method-detail">
+          <summary>方法细节：标准化、划分与模型</summary>
+          <p>GSE12417 原研究的训练与验证部分各作为一个数据块，另加 GSE37642 和 Beat AML，共四块。各块逐基因标准化发生在随机划分之前。研究按来源与死亡状态的组合分层，按记录进行 8:2 划分。</p>
+          <p>RSF 使用 500 棵树；GB 使用 Cox 负对数部分似然损失。对 138 个入选基因进行五折交叉验证和调参。仅用年龄的 Cox 模型作为对照。时间依赖 AUC 与 Brier 分数采用逆删失概率加权；Brier 分数越低，预测误差越小。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="performance" class="project-section" aria-labelledby="performance-title">
+      <div class="prose">
+        <h2 id="performance-title">模型在内部测试集中表现情况</h2>
+        <p>训练集五折平均 C-index 为 RSF 0.7278、GB 0.7228，因此 RSF 被选为主模型。全部 247 条测试记录中的 C-index 分别为 0.6779 和 0.6840。</p>
+      </div>
+      <figure class="wide-figure">
+        <a href="../../images/AML_performance.png" target="_blank" rel="noopener"><img src="../../images/AML_performance.png" alt="图 3：RSF 和 GB 在 247 条测试记录中的 1、2、3 年时间依赖 AUC 及 Brier 分数" loading="lazy" width="2000" height="877"></a>
+        <figcaption>图 3 · 247 条测试记录的时间依赖 AUC 与 Brier 分数。AUC 越高表示区分能力越强；Brier 分数越低表示预测误差越小。<a href="../../images/AML_performance.png" target="_blank" rel="noopener">放大原图 ↗</a></figcaption>
+      </figure>
+      <div class="prose">
+        <h2>风险评分与生存曲线</h2>
+        <p>以每个模型在测试集中的风险评分中位数分组，两种模型的高风险组总生存率均低于低风险组。</p>
+      </div>
+      <figure class="wide-figure">
+        <a href="../../images/AML_KM.png" target="_blank" rel="noopener"><img src="../../images/AML_KM.png" alt="图 4：按 RSF 和 GB 风险评分中位数分组的 Kaplan–Meier 总生存曲线" loading="lazy" width="2000" height="889"></a>
+        <figcaption>图 4 · 247 条测试记录；各模型分别将 124 条划入高风险组、123 条划入低风险组。曲线展示前 5 年的总生存概率。<a href="../../images/AML_KM.png" target="_blank" rel="noopener">放大原图 ↗</a></figcaption>
+      </figure>
+      <div class="prose">
+        <h2>概率预测与临床决策</h2>
+        <p>校准图比较预测死亡概率与观察比例；决策曲线比较不同阈值下的净获益。两项分析只纳入相应时点结局已知的记录，1、2、3 年分别为 224、216、207 条。</p>
+      </div>
+      <figure class="wide-figure tall-figure">
+        <a href="../../images/AML_calibration_DCA.png" target="_blank" rel="noopener"><img src="../../images/AML_calibration_DCA.png" alt="图 5：1、2、3 年的 RSF 和 GB 校准图及决策曲线，各时点样本数不同" loading="lazy" width="2000" height="2104"></a>
+        <figcaption>图 5 · 各时点结局已知子集的校准与决策曲线，样本数依次为 224、216、207。<a href="../../images/AML_calibration_DCA.png" target="_blank" rel="noopener">放大原图 ↗</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="interpretation" class="project-section" aria-labelledby="interpretation-title">
+      <div class="prose">
+        <h2 id="interpretation-title">模型中具体基因特征分析</h2>
+        <p>SH3PXD2B 在 RSF 的置换重要性与 GB 的平均绝对 SHAP 值中都居首位。GB 中随后为 PHGDH 和 PSAT1。</p>
+      </div>
+      <figure class="wide-figure">
+        <a href="../../images/AML_GB_SHAP.png" target="_blank" rel="noopener"><img src="../../images/AML_GB_SHAP.png" alt="图 7：GB 模型基因平均绝对 SHAP 值排名及各基因 SHAP 值分布" loading="lazy" width="2000" height="1442"></a>
+        <figcaption>图 7 · GB 模型在 247 条测试记录中的 SHAP 分析。SH3PXD2B、PHGDH、PSAT1 的平均绝对 SHAP 值位列前三。<a href="../../images/AML_GB_SHAP.png" target="_blank" rel="noopener">放大原图 ↗</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="limitations" class="project-section" aria-labelledby="limitations-title">
+      <div class="prose">
+        <h2 id="limitations-title">局限性讨论</h2>
+        <p>本研究缺失患者临床AML-ELN分型等具体临床信息，未能结合不同AML亚型进一步精细化分析；</p>
+        <p>年龄单变量比较只能说明两类信息各自的区分能力，不能证明表达特征在完整临床风险分层基础上有增量价值。下一步需要核对患者身份、将预处理与特征筛选纳入训练折，并在独立队列中评价区分、校准与临床净获益。</p>
+        <details class="method-detail">
+          <summary>相关文献</summary>
+          <ol class="references">
+            <li><a href="https://doi.org/10.1182/blood.2022016867" target="_blank" rel="noopener">Döhner H, et al. Diagnosis and management of AML in adults: ELN 2022 recommendations. Blood, 2022.</a></li>
+            <li><a href="https://doi.org/10.1182/blood-2008-02-134411" target="_blank" rel="noopener">Metzeler KH, et al. An 86-probe-set gene-expression signature predicts survival in cytogenetically normal AML. Blood, 2008.</a></li>
+            <li><a href="https://doi.org/10.3348/kjr.2021.0223" target="_blank" rel="noopener">Park SY, et al. Review of statistical methods for evaluating survival prediction models. Korean J Radiol, 2021.</a></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="project-wrap"><a href="../../index.html">← 返回 Jianing Tang 主页</a><a href="#comparison">回到模型比较 ↑</a></footer>
+</body>
+</html>
